@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Periodic Table of Elements</title>
+    <link rel="icon" type="image/svg+xml" href="assets/tab/atom.svg">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/atom-model.js" defer></script>
+    <script src="assets/js/quantum-background.js" defer></script>
+    <script src="assets/js/script.js" defer></script>
+</head>
+
+<body>
+    <canvas id="quantum" aria-hidden="true"></canvas>
+
+    <main>
+        <header>
+            <h1>Periodic Table of Elements</h1>
+            <p>Click any element to see its details.</p>
+        </header>
+
+        <div class="toolbar">
+            <input id="search" type="search" placeholder="Search name, symbol or number…" aria-label="Search elements"
+                autocomplete="off">
+            <button id="reset" type="button">Show all</button>
+        </div>
+
+        <div class="table-wrap">
+            <div id="table" aria-label="Periodic table">
+                <!-- 1 · Hydrogen (H) · Reactive Nonmetal -->
+                <div class="element cat-nonmetal" data-z="1" style="grid-row:1;grid-column:1" tabindex="0" role="button"
+                    aria-label="Hydrogen, atomic number 1, Reactive Nonmetal">
+                    <span class="n">1</span><span class="s">H</span><span class="nm">Hydrogen</span><span
+                        class="m">1.008</span>
+                </div>
+
+                <!-- 2 · Helium (He) · Noble Gas -->
+                <div class="element cat-noble" data-z="2" style="grid-row:1;grid-column:18" tabindex="0" role="button"
+                    aria-label="Helium, atomic number 2, Noble Gas">
+                    <span class="n">2</span><span class="s">He</span><span class="nm">Helium</span><span
+                        class="m">4.0026</span>
+                </div>
+
+                <!-- 3 · Lithium (Li) · Alkali Metal -->
+                <div class="element cat-alkali" data-z="3" style="grid-row:2;grid-column:1" tabindex="0" role="button"
+                    aria-label="Lithium, atomic number 3, Alkali Metal">
+                    <span class="n">3</span><span class="s">Li</span><span class="nm">Lithium</span><span
+                        class="m">6.94</span>
+                </div>
+
+                <!-- 4 · Beryllium (Be) · Alkaline Earth Metal -->
+                <div class="element cat-alkaline" data-z="4" style="grid-row:2;grid-column:2" tabindex="0" role="button"
+                    aria-label="Beryllium, atomic number 4, Alkaline Earth Metal">
+                    <span class="n">4</span><span class="s">Be</span><span class="nm">Beryllium</span><span
+                        class="m">9.0122</span>
+                </div>
+
+                <!-- 5 · Boron (B) · Metalloid -->
+                <div class="element cat-metalloid" data-z="5" style="grid-row:2;grid-column:13" tabindex="0"
+                    role="button" aria-label="Boron, atomic number 5, Metalloid">
+                    <span class="n">5</span><span class="s">B</span><span class="nm">Boron</span><span
+                        class="m">10.81</span>
+                </div>
+
+                <!-- 6 · Carbon (C) · Reactive Nonmetal -->
+                <div class="element cat-nonmetal" data-z="6" style="grid-row:2;grid-column:14" tabindex="0"
+                    role="button" aria-label="Carbon, atomic number 6, Reactive Nonmetal">
+                    <span class="n">6</span><span class="s">C</span><span class="nm">Carbon</span><span
+                        class="m">12.011</span>
+                </div>
+
+                <!-- 7 · Nitrogen (N) · Reactive Nonmetal -->
+                <div class="element cat-nonmetal" data-z="7" style="grid-row:2;grid-column:15" tabindex="0"
+                    role="button" aria-label="Nitrogen, atomic number 7, Reactive Nonmetal">
+                    <span class="n">7</span><span class="s">N</span><span class="nm">Nitrogen</span><span
+                        class="m">14.007</span>
+                </div>
+
+                <!-- 8 · Oxygen (O) · Reactive Nonmetal -->
+                <div class="element cat-nonmetal" data-z="8" style="grid-row:2;grid-column:16" tabindex="0"
+                    role="button" aria-label="Oxygen, atomic number 8, Reactive Nonmetal">
+                    <span class="n">8</span><span class="s">O</span><span class="nm">Oxygen</span><span
+                        class="m">15.999</span>
+                </div>
+
+                <!-- 9 · Fluorine (F) · Halogen -->
+                <div class="element cat-halogen" data-z="9" style="grid-row:2;grid-column:17" tabindex="0" role="button"
+                    aria-label="Fluorine, atomic number 9, Halogen">
+                    <span class="n">9</span><span class="s">F</span><span class="nm">Fluorine</span><span
+                        class="m">18.998</span>
+                </div>
+
+                <!-- 10 · Neon (Ne) · Noble Gas -->
+                <div class="element cat-noble" data-z="10" style="grid-row:2;grid-column:18" tabindex="0" role="button"
+                    aria-label="Neon, atomic number 10, Noble Gas">
+                    <span class="n">10</span><span class="s">Ne</span><span class="nm">Neon</span><span
+                        class="m">20.18</span>
+                </div>
+
+                <!-- 11 · Sodium (Na) · Alkali Metal -->
+                <div class="element cat-alkali" data-z="11" style="grid-row:3;grid-column:1" tabindex="0" role="button"
+                    aria-label="Sodium, atomic number 11, Alkali Metal">
+                    <span class="n">11</span><span class="s">Na</span><span class="nm">Sodium</span><span
+                        class="m">22.99</span>
+                </div>
+
+                <!-- 12 · Magnesium (Mg) · Alkaline Earth Metal -->
+                <div class="element cat-alkaline" data-z="12" style="grid-row:3;grid-column:2" tabindex="0"
+                    role="button" aria-label="Magnesium, atomic number 12, Alkaline Earth Metal">
+                    <span class="n">12</span><span class="s">Mg</span><span class="nm">Magnesium</span><span
+                        class="m">24.305</span>
+                </div>
+
+                <!-- 13 · Aluminium (Al) · Post-transition Metal -->
+                <div class="element cat-post" data-z="13" style="grid-row:3;grid-column:13" tabindex="0" role="button"
+                    aria-label="Aluminium, atomic number 13, Post-transition Metal">
+                    <span class="n">13</span><span class="s">Al</span><span class="nm">Aluminium</span><span
+                        class="m">26.982</span>
+                </div>
+
+                <!-- 14 · Silicon (Si) · Metalloid -->
+                <div class="element cat-metalloid" data-z="14" style="grid-row:3;grid-column:14" tabindex="0"
+                    role="button" aria-label="Silicon, atomic number 14, Metalloid">
+                    <span class="n">14</span><span class="s">Si</span><span class="nm">Silicon</span><span
+                        class="m">28.085</span>
+                </div>
+
+                <!-- 15 · Phosphorus (P) · Reactive Nonmetal -->
+                <div class="element cat-nonmetal" data-z="15" style="grid-row:3;grid-column:15" tabindex="0"
+                    role="button" aria-label="Phosphorus, atomic number 15, Reactive Nonmetal">
+                    <span class="n">15</span><span class="s">P</span><span class="nm">Phosphorus</span><span
+                        class="m">30.974</span>
+                </div>
+
+                <!-- 16 · Sulfur (S) · Reactive Nonmetal -->
+                <div class="element cat-nonmetal" data-z="16" style="grid-row:3;grid-column:16" tabindex="0"
+                    role="button" aria-label="Sulfur, atomic number 16, Reactive Nonmetal">
+                    <span class="n">16</span><span class="s">S</span><span class="nm">Sulfur</span><span
+                        class="m">32.06</span>
+                </div>
+
+                <!-- 17 · Chlorine (Cl) · Halogen -->
+                <div class="element cat-halogen" data-z="17" style="grid-row:3;grid-column:17" tabindex="0"
+                    role="button" aria-label="Chlorine, atomic number 17, Halogen">
+                    <span class="n">17</span><span class="s">Cl</span><span class="nm">Chlorine</span><span
+                        class="m">35.45</span>
+                </div>
+
+                <!-- 18 · Argon (Ar) · Noble Gas -->
+                <div class="element cat-noble" data-z="18" style="grid-row:3;grid-column:18" tabindex="0" role="button"
+                    aria-label="Argon, atomic number 18, Noble Gas">
+                    <span class="n">18</span><span class="s">Ar</span><span class="nm">Argon</span><span
+                        class="m">39.948</span>
+                </div>
+
+                <!-- 19 · Potassium (K) · Alkali Metal -->
+                <div class="element cat-alkali" data-z="19" style="grid-row:4;grid-column:1" tabindex="0" role="button"
+                    aria-label="Potassium, atomic number 19, Alkali Metal">
+                    <span class="n">19</span><span class="s">K</span><span class="nm">Potassium</span><span
+                        class="m">39.098</span>
+                </div>
+
+                <!-- 20 · Calcium (Ca) · Alkaline Earth Metal -->
+                <div class="element cat-alkaline" data-z="20" style="grid-row:4;grid-column:2" tabindex="0"
+                    role="button" aria-label="Calcium, atomic number 20, Alkaline Earth Metal">
+                    <span class="n">20</span><span class="s">Ca</span><span class="nm">Calcium</span><span
+                        class="m">40.078</span>
+                </div>
+
+                <!-- 21 · Scandium (Sc) · Transition Metal -->
+                <div class="element cat-transition" data-z="21" style="grid-row:4;grid-column:3" tabindex="0"
+                    role="button" aria-label="Scandium, atomic number 21, Transition Metal">
+                    <span class="n">21</span><span class="s">Sc</span><span class="nm">Scandium</span><span
+                        class="m">44.956</span>
+                </div>
+
+                <!-- 22 · Titanium (Ti) · Transition Metal -->
+                <div class="element cat-transition" data-z="22" style="grid-row:4;grid-column:4" tabindex="0"
+                    role="button" aria-label="Titanium, atomic number 22, Transition Metal">
+                    <span class="n">22</span><span class="s">Ti</span><span class="nm">Titanium</span><span
+                        class="m">47.867</span>
+                </div>
+
+                <!-- 23 · Vanadium (V) · Transition Metal -->
+                <div class="element cat-transition" data-z="23" style="grid-row:4;grid-column:5" tabindex="0"
+                    role="button" aria-label="Vanadium, atomic number 23, Transition Metal">
+                    <span class="n">23</span><span class="s">V</span><span class="nm">Vanadium</span><span
+                        class="m">50.942</span>
+                </div>
+
+                <!-- 24 · Chromium (Cr) · Transition Metal -->
+                <div class="element cat-transition" data-z="24" style="grid-row:4;grid-column:6" tabindex="0"
+                    role="button" aria-label="Chromium, atomic number 24, Transition Metal">
+                    <span class="n">24</span><span class="s">Cr</span><span class="nm">Chromium</span><span
+                        class="m">51.996</span>
+                </div>
+
+                <!-- 25 · Manganese (Mn) · Transition Metal -->
+                <div class="element cat-transition" data-z="25" style="grid-row:4;grid-column:7" tabindex="0"
+                    role="button" aria-label="Manganese, atomic number 25, Transition Metal">
+                    <span class="n">25</span><span class="s">Mn</span><span class="nm">Manganese</span><span
+                        class="m">54.938</span>
+                </div>
+
+                <!-- 26 · Iron (Fe) · Transition Metal -->
+                <div class="element cat-transition" data-z="26" style="grid-row:4;grid-column:8" tabindex="0"
+                    role="button" aria-label="Iron, atomic number 26, Transition Metal">
+                    <span class="n">26</span><span class="s">Fe</span><span class="nm">Iron</span><span
+                        class="m">55.845</span>
+                </div>
+
+                <!-- 27 · Cobalt (Co) · Transition Metal -->
+                <div class="element cat-transition" data-z="27" style="grid-row:4;grid-column:9" tabindex="0"
+                    role="button" aria-label="Cobalt, atomic number 27, Transition Metal">
+                    <span class="n">27</span><span class="s">Co</span><span class="nm">Cobalt</span><span
+                        class="m">58.933</span>
+                </div>
+
+                <!-- 28 · Nickel (Ni) · Transition Metal -->
+                <div class="element cat-transition" data-z="28" style="grid-row:4;grid-column:10" tabindex="0"
+                    role="button" aria-label="Nickel, atomic number 28, Transition Metal">
+                    <span class="n">28</span><span class="s">Ni</span><span class="nm">Nickel</span><span
+                        class="m">58.693</span>
+                </div>
+
+                <!-- 29 · Copper (Cu) · Transition Metal -->
+                <div class="element cat-transition" data-z="29" style="grid-row:4;grid-column:11" tabindex="0"
+                    role="button" aria-label="Copper, atomic number 29, Transition Metal">
+                    <span class="n">29</span><span class="s">Cu</span><span class="nm">Copper</span><span
+                        class="m">63.546</span>
+                </div>
+
+                <!-- 30 · Zinc (Zn) · Transition Metal -->
+                <div class="element cat-transition" data-z="30" style="grid-row:4;grid-column:12" tabindex="0"
+                    role="button" aria-label="Zinc, atomic number 30, Transition Metal">
+                    <span class="n">30</span><span class="s">Zn</span><span class="nm">Zinc</span><span
+                        class="m">65.38</span>
+                </div>
+
+                <!-- 31 · Gallium (Ga) · Post-transition Metal -->
+                <div class="element cat-post" data-z="31" style="grid-row:4;grid-column:13" tabindex="0" role="button"
+                    aria-label="Gallium, atomic number 31, Post-transition Metal">
+                    <span class="n">31</span><span class="s">Ga</span><span class="nm">Gallium</span><span
+                        class="m">69.723</span>
+                </div>
+
+                <!-- 32 · Germanium (Ge) · Metalloid -->
+                <div class="element cat-metalloid" data-z="32" style="grid-row:4;grid-column:14" tabindex="0"
+                    role="button" aria-label="Germanium, atomic number 32, Metalloid">
+                    <span class="n">32</span><span class="s">Ge</span><span class="nm">Germanium</span><span
+                        class="m">72.63</span>
+                </div>
+
+                <!-- 33 · Arsenic (As) · Metalloid -->
+                <div class="element cat-metalloid" data-z="33" style="grid-row:4;grid-column:15" tabindex="0"
+                    role="button" aria-label="Arsenic, atomic number 33, Metalloid">
+                    <span class="n">33</span><span class="s">As</span><span class="nm">Arsenic</span><span
+                        class="m">74.922</span>
+                </div>
+
+                <!-- 34 · Selenium (Se) · Reactive Nonmetal -->
+                <div class="element cat-nonmetal" data-z="34" style="grid-row:4;grid-column:16" tabindex="0"
+                    role="button" aria-label="Selenium, atomic number 34, Reactive Nonmetal">
+                    <span class="n">34</span><span class="s">Se</span><span class="nm">Selenium</span><span
+                        class="m">78.971</span>
+                </div>
+
+                <!-- 35 · Bromine (Br) · Halogen -->
+                <div class="element cat-halogen" data-z="35" style="grid-row:4;grid-column:17" tabindex="0"
+                    role="button" aria-label="Bromine, atomic number 35, Halogen">
+                    <span class="n">35</span><span class="s">Br</span><span class="nm">Bromine</span><span
+                        class="m">79.904</span>
+                </div>
+
+                <!-- 36 · Krypton (Kr) · Noble Gas -->
+                <div class="element cat-noble" data-z="36" style="grid-row:4;grid-column:18" tabindex="0" role="button"
+                    aria-label="Krypton, atomic number 36, Noble Gas">
+                    <span class="n">36</span><span class="s">Kr</span><span class="nm">Krypton</span><span
+                        class="m">83.798</span>
+                </div>
+
+                <!-- 37 · Rubidium (Rb) · Alkali Metal -->
+                <div class="element cat-alkali" data-z="37" style="grid-row:5;grid-column:1" tabindex="0" role="button"
+                    aria-label="Rubidium, atomic number 37, Alkali Metal">
+                    <span class="n">37</span><span class="s">Rb</span><span class="nm">Rubidium</span><span
+                        class="m">85.468</span>
+                </div>
+
+                <!-- 38 · Strontium (Sr) · Alkaline Earth Metal -->
+                <div class="element cat-alkaline" data-z="38" style="grid-row:5;grid-column:2" tabindex="0"
+                    role="button" aria-label="Strontium, atomic number 38, Alkaline Earth Metal">
+                    <span class="n">38</span><span class="s">Sr</span><span class="nm">Strontium</span><span
+                        class="m">87.62</span>
+                </div>
+
+                <!-- 39 · Yttrium (Y) · Transition Metal -->
+                <div class="element cat-transition" data-z="39" style="grid-row:5;grid-column:3" tabindex="0"
+                    role="button" aria-label="Yttrium, atomic number 39, Transition Metal">
+                    <span class="n">39</span><span class="s">Y</span><span class="nm">Yttrium</span><span
+                        class="m">88.906</span>
+                </div>
+
+                <!-- 40 · Zirconium (Zr) · Transition Metal -->
+                <div class="element cat-transition" data-z="40" style="grid-row:5;grid-column:4" tabindex="0"
+                    role="button" aria-label="Zirconium, atomic number 40, Transition Metal">
+                    <span class="n">40</span><span class="s">Zr</span><span class="nm">Zirconium</span><span
+                        class="m">91.224</span>
+                </div>
+
+                <!-- 41 · Niobium (Nb) · Transition Metal -->
+                <div class="element cat-transition" data-z="41" style="grid-row:5;grid-column:5" tabindex="0"
+                    role="button" aria-label="Niobium, atomic number 41, Transition Metal">
+                    <span class="n">41</span><span class="s">Nb</span><span class="nm">Niobium</span><span
+                        class="m">92.906</span>
+                </div>
+
+                <!-- 42 · Molybdenum (Mo) · Transition Metal -->
+                <div class="element cat-transition" data-z="42" style="grid-row:5;grid-column:6" tabindex="0"
+                    role="button" aria-label="Molybdenum, atomic number 42, Transition Metal">
+                    <span class="n">42</span><span class="s">Mo</span><span class="nm">Molybdenum</span><span
+                        class="m">95.95</span>
+                </div>
+
+                <!-- 43 · Technetium (Tc) · Transition Metal -->
+                <div class="element cat-transition" data-z="43" style="grid-row:5;grid-column:7" tabindex="0"
+                    role="button" aria-label="Technetium, atomic number 43, Transition Metal">
+                    <span class="n">43</span><span class="s">Tc</span><span class="nm">Technetium</span><span
+                        class="m">98</span>
+                </div>
+
+                <!-- 44 · Ruthenium (Ru) · Transition Metal -->
+                <div class="element cat-transition" data-z="44" style="grid-row:5;grid-column:8" tabindex="0"
+                    role="button" aria-label="Ruthenium, atomic number 44, Transition Metal">
+                    <span class="n">44</span><span class="s">Ru</span><span class="nm">Ruthenium</span><span
+                        class="m">101.07</span>
+                </div>
+
+                <!-- 45 · Rhodium (Rh) · Transition Metal -->
+                <div class="element cat-transition" data-z="45" style="grid-row:5;grid-column:9" tabindex="0"
+                    role="button" aria-label="Rhodium, atomic number 45, Transition Metal">
+                    <span class="n">45</span><span class="s">Rh</span><span class="nm">Rhodium</span><span
+                        class="m">102.91</span>
+                </div>
+
+                <!-- 46 · Palladium (Pd) · Transition Metal -->
+                <div class="element cat-transition" data-z="46" style="grid-row:5;grid-column:10" tabindex="0"
+                    role="button" aria-label="Palladium, atomic number 46, Transition Metal">
+                    <span class="n">46</span><span class="s">Pd</span><span class="nm">Palladium</span><span
+                        class="m">106.42</span>
+                </div>
+
+                <!-- 47 · Silver (Ag) · Transition Metal -->
+                <div class="element cat-transition" data-z="47" style="grid-row:5;grid-column:11" tabindex="0"
+                    role="button" aria-label="Silver, atomic number 47, Transition Metal">
+                    <span class="n">47</span><span class="s">Ag</span><span class="nm">Silver</span><span
+                        class="m">107.87</span>
+                </div>
+
+                <!-- 48 · Cadmium (Cd) · Transition Metal -->
+                <div class="element cat-transition" data-z="48" style="grid-row:5;grid-column:12" tabindex="0"
+                    role="button" aria-label="Cadmium, atomic number 48, Transition Metal">
+                    <span class="n">48</span><span class="s">Cd</span><span class="nm">Cadmium</span><span
+                        class="m">112.41</span>
+                </div>
+
+                <!-- 49 · Indium (In) · Post-transition Metal -->
+                <div class="element cat-post" data-z="49" style="grid-row:5;grid-column:13" tabindex="0" role="button"
+                    aria-label="Indium, atomic number 49, Post-transition Metal">
+                    <span class="n">49</span><span class="s">In</span><span class="nm">Indium</span><span
+                        class="m">114.82</span>
+                </div>
+
+                <!-- 50 · Tin (Sn) · Post-transition Metal -->
+                <div class="element cat-post" data-z="50" style="grid-row:5;grid-column:14" tabindex="0" role="button"
+                    aria-label="Tin, atomic number 50, Post-transition Metal">
+                    <span class="n">50</span><span class="s">Sn</span><span class="nm">Tin</span><span
+                        class="m">118.71</span>
+                </div>
+
+                <!-- 51 · Antimony (Sb) · Metalloid -->
+                <div class="element cat-metalloid" data-z="51" style="grid-row:5;grid-column:15" tabindex="0"
+                    role="button" aria-label="Antimony, atomic number 51, Metalloid">
+                    <span class="n">51</span><span class="s">Sb</span><span class="nm">Antimony</span><span
+                        class="m">121.76</span>
+                </div>
+
+                <!-- 52 · Tellurium (Te) · Metalloid -->
+                <div class="element cat-metalloid" data-z="52" style="grid-row:5;grid-column:16" tabindex="0"
+                    role="button" aria-label="Tellurium, atomic number 52, Metalloid">
+                    <span class="n">52</span><span class="s">Te</span><span class="nm">Tellurium</span><span
+                        class="m">127.6</span>
+                </div>
+
+                <!-- 53 · Iodine (I) · Halogen -->
+                <div class="element cat-halogen" data-z="53" style="grid-row:5;grid-column:17" tabindex="0"
+                    role="button" aria-label="Iodine, atomic number 53, Halogen">
+                    <span class="n">53</span><span class="s">I</span><span class="nm">Iodine</span><span
+                        class="m">126.9</span>
+                </div>
+
+                <!-- 54 · Xenon (Xe) · Noble Gas -->
+                <div class="element cat-noble" data-z="54" style="grid-row:5;grid-column:18" tabindex="0" role="button"
+                    aria-label="Xenon, atomic number 54, Noble Gas">
+                    <span class="n">54</span><span class="s">Xe</span><span class="nm">Xenon</span><span
+                        class="m">131.29</span>
+                </div>
+
+                <!-- 55 · Caesium (Cs) · Alkali Metal -->
+                <div class="element cat-alkali" data-z="55" style="grid-row:6;grid-column:1" tabindex="0" role="button"
+                    aria-label="Caesium, atomic number 55, Alkali Metal">
+                    <span class="n">55</span><span class="s">Cs</span><span class="nm">Caesium</span><span
+                        class="m">132.91</span>
+                </div>
+
+                <!-- 56 · Barium (Ba) · Alkaline Earth Metal -->
+                <div class="element cat-alkaline" data-z="56" style="grid-row:6;grid-column:2" tabindex="0"
+                    role="button" aria-label="Barium, atomic number 56, Alkaline Earth Metal">
+                    <span class="n">56</span><span class="s">Ba</span><span class="nm">Barium</span><span
+                        class="m">137.33</span>
+                </div>
+
+                <!-- Placeholder: Lanthanides (57–71) are shown in the rows below the table -->
+                <div class="placeholder cat-lanthanide" style="grid-row:6;grid-column:3">57–71</div>
+
+                <!-- 57 · Lanthanum (La) · Lanthanide -->
+                <div class="element cat-lanthanide" data-z="57" style="grid-row:9;grid-column:3" tabindex="0"
+                    role="button" aria-label="Lanthanum, atomic number 57, Lanthanide">
+                    <span class="n">57</span><span class="s">La</span><span class="nm">Lanthanum</span><span
+                        class="m">138.91</span>
+                </div>
+
+                <!-- 58 · Cerium (Ce) · Lanthanide -->
+                <div class="element cat-lanthanide" data-z="58" style="grid-row:9;grid-column:4" tabindex="0"
+                    role="button" aria-label="Cerium, atomic number 58, Lanthanide">
+                    <span class="n">58</span><span class="s">Ce</span><span class="nm">Cerium</span><span
+                        class="m">140.12</span>
+                </div>
+
+                <!-- 59 · Praseodymium (Pr) · Lanthanide -->
+                <div class="element cat-lanthanide" data-z="59" style="grid-row:9;grid-column:5" tabindex="0"
+                    role="button" aria-label="Praseodymium, atomic number 59, Lanthanide">
+                    <span class="n">59</span><span class="s">Pr</span><span class="nm">Praseodymium</span><span
+                        class="m">140.91</span>
+                </div>
+
+                <!-- 60 · Neodymium (Nd) · Lanthanide -->
+                <div class="element cat-lanthanide" data-z="60" style="grid-row:9;grid-column:6" tabindex="0"
+                    role="button" aria-label="Neodymium, atomic number 60, Lanthanide">
+                    <span class="n">60</span><span class="s">Nd</span><span class="nm">Neodymium</span><span
+                        class="m">144.24</span>
+                </div>
+
+                <!-- 61 · Promethium (Pm) · Lanthanide -->
+                <div class="element cat-lanthanide" data-z="61" style="grid-row:9;grid-column:7" tabindex="0"
+                    role="button" aria-label="Promethium, atomic number 61, Lanthanide">
+                    <span class="n">61</span><span class="s">Pm</span><span class="nm">Promethium</span><span
+                        class="m">145</span>
+                </div>
+
+                <!-- 62 · Samarium (Sm) · Lanthanide -->
+                <div class="element cat-lanthanide" data-z="62" style="grid-row:9;grid-column:8" tabindex="0"
+                    role="button" aria-label="Samarium, atomic number 62, Lanthanide">
+                    <span class="n">62</span><span class="s">Sm</span><span class="nm">Samarium</span><span
+                        class="m">150.36</span>
+                </div>
+
+                <!-- 63 · Europium (Eu) · Lanthanide -->
+                <div class="element cat-lanthanide" data-z="63" style="grid-row:9;grid-column:9" tabindex="0"
+                    role="button" aria-label="Europium, atomic number 63, Lanthanide">
+                    <span class="n">63</span><span class="s">Eu</span><span class="nm">Europium</span><span
+                        class="m">151.96</span>
+                </div>
+
+                <!-- 64 · Gadolinium (Gd) · Lanthanide -->
+                <div class="element cat-lanthanide" data-z="64" style="grid-row:9;grid-column:10" tabindex="0"
+                    role="button" aria-label="Gadolinium, atomic number 64, Lanthanide">
+                    <span class="n">64</span><span class="s">Gd</span><span class="nm">Gadolinium</span><span
+                        class="m">157.25</span>
+                </div>
+
+                <!-- 65 · Terbium (Tb) · Lanthanide -->
+                <div class="element cat-lanthanide" data-z="65" style="grid-row:9;grid-column:11" tabindex="0"
+                    role="button" aria-label="Terbium, atomic number 65, Lanthanide">
+                    <span class="n">65</span><span class="s">Tb</span><span class="nm">Terbium</span><span
+                        class="m">158.93</span>
+                </div>
+
+                <!-- 66 · Dysprosium (Dy) · Lanthanide -->
+                <div class="element cat-lanthanide" data-z="66" style="grid-row:9;grid-column:12" tabindex="0"
+                    role="button" aria-label="Dysprosium, atomic number 66, Lanthanide">
+                    <span class="n">66</span><span class="s">Dy</span><span class="nm">Dysprosium</span><span
+                        class="m">162.5</span>
+                </div>
+
+                <!-- 67 · Holmium (Ho) · Lanthanide -->
+                <div class="element cat-lanthanide" data-z="67" style="grid-row:9;grid-column:13" tabindex="0"
+                    role="button" aria-label="Holmium, atomic number 67, Lanthanide">
+                    <span class="n">67</span><span class="s">Ho</span><span class="nm">Holmium</span><span
+                        class="m">164.93</span>
+                </div>
+
+                <!-- 68 · Erbium (Er) · Lanthanide -->
+                <div class="element cat-lanthanide" data-z="68" style="grid-row:9;grid-column:14" tabindex="0"
+                    role="button" aria-label="Erbium, atomic number 68, Lanthanide">
+                    <span class="n">68</span><span class="s">Er</span><span class="nm">Erbium</span><span
+                        class="m">167.26</span>
+                </div>
+
+                <!-- 69 · Thulium (Tm) · Lanthanide -->
+                <div class="element cat-lanthanide" data-z="69" style="grid-row:9;grid-column:15" tabindex="0"
+                    role="button" aria-label="Thulium, atomic number 69, Lanthanide">
+                    <span class="n">69</span><span class="s">Tm</span><span class="nm">Thulium</span><span
+                        class="m">168.93</span>
+                </div>
+
+                <!-- 70 · Ytterbium (Yb) · Lanthanide -->
+                <div class="element cat-lanthanide" data-z="70" style="grid-row:9;grid-column:16" tabindex="0"
+                    role="button" aria-label="Ytterbium, atomic number 70, Lanthanide">
+                    <span class="n">70</span><span class="s">Yb</span><span class="nm">Ytterbium</span><span
+                        class="m">173.05</span>
+                </div>
+
+                <!-- 71 · Lutetium (Lu) · Lanthanide -->
+                <div class="element cat-lanthanide" data-z="71" style="grid-row:9;grid-column:17" tabindex="0"
+                    role="button" aria-label="Lutetium, atomic number 71, Lanthanide">
+                    <span class="n">71</span><span class="s">Lu</span><span class="nm">Lutetium</span><span
+                        class="m">174.97</span>
+                </div>
+
+                <!-- 72 · Hafnium (Hf) · Transition Metal -->
+                <div class="element cat-transition" data-z="72" style="grid-row:6;grid-column:4" tabindex="0"
+                    role="button" aria-label="Hafnium, atomic number 72, Transition Metal">
+                    <span class="n">72</span><span class="s">Hf</span><span class="nm">Hafnium</span><span
+                        class="m">178.49</span>
+                </div>
+
+                <!-- 73 · Tantalum (Ta) · Transition Metal -->
+                <div class="element cat-transition" data-z="73" style="grid-row:6;grid-column:5" tabindex="0"
+                    role="button" aria-label="Tantalum, atomic number 73, Transition Metal">
+                    <span class="n">73</span><span class="s">Ta</span><span class="nm">Tantalum</span><span
+                        class="m">180.95</span>
+                </div>
+
+                <!-- 74 · Tungsten (W) · Transition Metal -->
+                <div class="element cat-transition" data-z="74" style="grid-row:6;grid-column:6" tabindex="0"
+                    role="button" aria-label="Tungsten, atomic number 74, Transition Metal">
+                    <span class="n">74</span><span class="s">W</span><span class="nm">Tungsten</span><span
+                        class="m">183.84</span>
+                </div>
+
+                <!-- 75 · Rhenium (Re) · Transition Metal -->
+                <div class="element cat-transition" data-z="75" style="grid-row:6;grid-column:7" tabindex="0"
+                    role="button" aria-label="Rhenium, atomic number 75, Transition Metal">
+                    <span class="n">75</span><span class="s">Re</span><span class="nm">Rhenium</span><span
+                        class="m">186.21</span>
+                </div>
+
+                <!-- 76 · Osmium (Os) · Transition Metal -->
+                <div class="element cat-transition" data-z="76" style="grid-row:6;grid-column:8" tabindex="0"
+                    role="button" aria-label="Osmium, atomic number 76, Transition Metal">
+                    <span class="n">76</span><span class="s">Os</span><span class="nm">Osmium</span><span
+                        class="m">190.23</span>
+                </div>
+
+                <!-- 77 · Iridium (Ir) · Transition Metal -->
+                <div class="element cat-transition" data-z="77" style="grid-row:6;grid-column:9" tabindex="0"
+                    role="button" aria-label="Iridium, atomic number 77, Transition Metal">
+                    <span class="n">77</span><span class="s">Ir</span><span class="nm">Iridium</span><span
+                        class="m">192.22</span>
+                </div>
+
+                <!-- 78 · Platinum (Pt) · Transition Metal -->
+                <div class="element cat-transition" data-z="78" style="grid-row:6;grid-column:10" tabindex="0"
+                    role="button" aria-label="Platinum, atomic number 78, Transition Metal">
+                    <span class="n">78</span><span class="s">Pt</span><span class="nm">Platinum</span><span
+                        class="m">195.08</span>
+                </div>
+
+                <!-- 79 · Gold (Au) · Transition Metal -->
+                <div class="element cat-transition" data-z="79" style="grid-row:6;grid-column:11" tabindex="0"
+                    role="button" aria-label="Gold, atomic number 79, Transition Metal">
+                    <span class="n">79</span><span class="s">Au</span><span class="nm">Gold</span><span
+                        class="m">196.97</span>
+                </div>
+
+                <!-- 80 · Mercury (Hg) · Transition Metal -->
+                <div class="element cat-transition" data-z="80" style="grid-row:6;grid-column:12" tabindex="0"
+                    role="button" aria-label="Mercury, atomic number 80, Transition Metal">
+                    <span class="n">80</span><span class="s">Hg</span><span class="nm">Mercury</span><span
+                        class="m">200.59</span>
+                </div>
+
+                <!-- 81 · Thallium (Tl) · Post-transition Metal -->
+                <div class="element cat-post" data-z="81" style="grid-row:6;grid-column:13" tabindex="0" role="button"
+                    aria-label="Thallium, atomic number 81, Post-transition Metal">
+                    <span class="n">81</span><span class="s">Tl</span><span class="nm">Thallium</span><span
+                        class="m">204.38</span>
+                </div>
+
+                <!-- 82 · Lead (Pb) · Post-transition Metal -->
+                <div class="element cat-post" data-z="82" style="grid-row:6;grid-column:14" tabindex="0" role="button"
+                    aria-label="Lead, atomic number 82, Post-transition Metal">
+                    <span class="n">82</span><span class="s">Pb</span><span class="nm">Lead</span><span
+                        class="m">207.2</span>
+                </div>
+
+                <!-- 83 · Bismuth (Bi) · Post-transition Metal -->
+                <div class="element cat-post" data-z="83" style="grid-row:6;grid-column:15" tabindex="0" role="button"
+                    aria-label="Bismuth, atomic number 83, Post-transition Metal">
+                    <span class="n">83</span><span class="s">Bi</span><span class="nm">Bismuth</span><span
+                        class="m">208.98</span>
+                </div>
+
+                <!-- 84 · Polonium (Po) · Post-transition Metal -->
+                <div class="element cat-post" data-z="84" style="grid-row:6;grid-column:16" tabindex="0" role="button"
+                    aria-label="Polonium, atomic number 84, Post-transition Metal">
+                    <span class="n">84</span><span class="s">Po</span><span class="nm">Polonium</span><span
+                        class="m">209</span>
+                </div>
+
+                <!-- 85 · Astatine (At) · Halogen -->
+                <div class="element cat-halogen" data-z="85" style="grid-row:6;grid-column:17" tabindex="0"
+                    role="button" aria-label="Astatine, atomic number 85, Halogen">
+                    <span class="n">85</span><span class="s">At</span><span class="nm">Astatine</span><span
+                        class="m">210</span>
+                </div>
+
+                <!-- 86 · Radon (Rn) · Noble Gas -->
+                <div class="element cat-noble" data-z="86" style="grid-row:6;grid-column:18" tabindex="0" role="button"
+                    aria-label="Radon, atomic number 86, Noble Gas">
+                    <span class="n">86</span><span class="s">Rn</span><span class="nm">Radon</span><span
+                        class="m">222</span>
+                </div>
+
+                <!-- 87 · Francium (Fr) · Alkali Metal -->
+                <div class="element cat-alkali" data-z="87" style="grid-row:7;grid-column:1" tabindex="0" role="button"
+                    aria-label="Francium, atomic number 87, Alkali Metal">
+                    <span class="n">87</span><span class="s">Fr</span><span class="nm">Francium</span><span
+                        class="m">223</span>
+                </div>
+
+                <!-- 88 · Radium (Ra) · Alkaline Earth Metal -->
+                <div class="element cat-alkaline" data-z="88" style="grid-row:7;grid-column:2" tabindex="0"
+                    role="button" aria-label="Radium, atomic number 88, Alkaline Earth Metal">
+                    <span class="n">88</span><span class="s">Ra</span><span class="nm">Radium</span><span
+                        class="m">226</span>
+                </div>
+
+                <!-- Placeholder: Actinides (89–103) are shown in the rows below the table -->
+                <div class="placeholder cat-actinide" style="grid-row:7;grid-column:3">89–103</div>
+
+                <!-- 89 · Actinium (Ac) · Actinide -->
+                <div class="element cat-actinide" data-z="89" style="grid-row:10;grid-column:3" tabindex="0"
+                    role="button" aria-label="Actinium, atomic number 89, Actinide">
+                    <span class="n">89</span><span class="s">Ac</span><span class="nm">Actinium</span><span
+                        class="m">227</span>
+                </div>
+
+                <!-- 90 · Thorium (Th) · Actinide -->
+                <div class="element cat-actinide" data-z="90" style="grid-row:10;grid-column:4" tabindex="0"
+                    role="button" aria-label="Thorium, atomic number 90, Actinide">
+                    <span class="n">90</span><span class="s">Th</span><span class="nm">Thorium</span><span
+                        class="m">232.04</span>
+                </div>
+
+                <!-- 91 · Protactinium (Pa) · Actinide -->
+                <div class="element cat-actinide" data-z="91" style="grid-row:10;grid-column:5" tabindex="0"
+                    role="button" aria-label="Protactinium, atomic number 91, Actinide">
+                    <span class="n">91</span><span class="s">Pa</span><span class="nm">Protactinium</span><span
+                        class="m">231.04</span>
+                </div>
+
+                <!-- 92 · Uranium (U) · Actinide -->
+                <div class="element cat-actinide" data-z="92" style="grid-row:10;grid-column:6" tabindex="0"
+                    role="button" aria-label="Uranium, atomic number 92, Actinide">
+                    <span class="n">92</span><span class="s">U</span><span class="nm">Uranium</span><span
+                        class="m">238.03</span>
+                </div>
+
+                <!-- 93 · Neptunium (Np) · Actinide -->
+                <div class="element cat-actinide" data-z="93" style="grid-row:10;grid-column:7" tabindex="0"
+                    role="button" aria-label="Neptunium, atomic number 93, Actinide">
+                    <span class="n">93</span><span class="s">Np</span><span class="nm">Neptunium</span><span
+                        class="m">237</span>
+                </div>
+
+                <!-- 94 · Plutonium (Pu) · Actinide -->
+                <div class="element cat-actinide" data-z="94" style="grid-row:10;grid-column:8" tabindex="0"
+                    role="button" aria-label="Plutonium, atomic number 94, Actinide">
+                    <span class="n">94</span><span class="s">Pu</span><span class="nm">Plutonium</span><span
+                        class="m">244</span>
+                </div>
+
+                <!-- 95 · Americium (Am) · Actinide -->
+                <div class="element cat-actinide" data-z="95" style="grid-row:10;grid-column:9" tabindex="0"
+                    role="button" aria-label="Americium, atomic number 95, Actinide">
+                    <span class="n">95</span><span class="s">Am</span><span class="nm">Americium</span><span
+                        class="m">243</span>
+                </div>
+
+                <!-- 96 · Curium (Cm) · Actinide -->
+                <div class="element cat-actinide" data-z="96" style="grid-row:10;grid-column:10" tabindex="0"
+                    role="button" aria-label="Curium, atomic number 96, Actinide">
+                    <span class="n">96</span><span class="s">Cm</span><span class="nm">Curium</span><span
+                        class="m">247</span>
+                </div>
+
+                <!-- 97 · Berkelium (Bk) · Actinide -->
+                <div class="element cat-actinide" data-z="97" style="grid-row:10;grid-column:11" tabindex="0"
+                    role="button" aria-label="Berkelium, atomic number 97, Actinide">
+                    <span class="n">97</span><span class="s">Bk</span><span class="nm">Berkelium</span><span
+                        class="m">247</span>
+                </div>
+
+                <!-- 98 · Californium (Cf) · Actinide -->
+                <div class="element cat-actinide" data-z="98" style="grid-row:10;grid-column:12" tabindex="0"
+                    role="button" aria-label="Californium, atomic number 98, Actinide">
+                    <span class="n">98</span><span class="s">Cf</span><span class="nm">Californium</span><span
+                        class="m">251</span>
+                </div>
+
+                <!-- 99 · Einsteinium (Es) · Actinide -->
+                <div class="element cat-actinide" data-z="99" style="grid-row:10;grid-column:13" tabindex="0"
+                    role="button" aria-label="Einsteinium, atomic number 99, Actinide">
+                    <span class="n">99</span><span class="s">Es</span><span class="nm">Einsteinium</span><span
+                        class="m">252</span>
+                </div>
+
+                <!-- 100 · Fermium (Fm) · Actinide -->
+                <div class="element cat-actinide" data-z="100" style="grid-row:10;grid-column:14" tabindex="0"
+                    role="button" aria-label="Fermium, atomic number 100, Actinide">
+                    <span class="n">100</span><span class="s">Fm</span><span class="nm">Fermium</span><span
+                        class="m">257</span>
+                </div>
+
+                <!-- 101 · Mendelevium (Md) · Actinide -->
+                <div class="element cat-actinide" data-z="101" style="grid-row:10;grid-column:15" tabindex="0"
+                    role="button" aria-label="Mendelevium, atomic number 101, Actinide">
+                    <span class="n">101</span><span class="s">Md</span><span class="nm">Mendelevium</span><span
+                        class="m">258</span>
+                </div>
+
+                <!-- 102 · Nobelium (No) · Actinide -->
+                <div class="element cat-actinide" data-z="102" style="grid-row:10;grid-column:16" tabindex="0"
+                    role="button" aria-label="Nobelium, atomic number 102, Actinide">
+                    <span class="n">102</span><span class="s">No</span><span class="nm">Nobelium</span><span
+                        class="m">259</span>
+                </div>
+
+                <!-- 103 · Lawrencium (Lr) · Actinide -->
+                <div class="element cat-actinide" data-z="103" style="grid-row:10;grid-column:17" tabindex="0"
+                    role="button" aria-label="Lawrencium, atomic number 103, Actinide">
+                    <span class="n">103</span><span class="s">Lr</span><span class="nm">Lawrencium</span><span
+                        class="m">266</span>
+                </div>
+
+                <!-- 104 · Rutherfordium (Rf) · Transition Metal -->
+                <div class="element cat-transition" data-z="104" style="grid-row:7;grid-column:4" tabindex="0"
+                    role="button" aria-label="Rutherfordium, atomic number 104, Transition Metal">
+                    <span class="n">104</span><span class="s">Rf</span><span class="nm">Rutherfordium</span><span
+                        class="m">267</span>
+                </div>
+
+                <!-- 105 · Dubnium (Db) · Transition Metal -->
+                <div class="element cat-transition" data-z="105" style="grid-row:7;grid-column:5" tabindex="0"
+                    role="button" aria-label="Dubnium, atomic number 105, Transition Metal">
+                    <span class="n">105</span><span class="s">Db</span><span class="nm">Dubnium</span><span
+                        class="m">268</span>
+                </div>
+
+                <!-- 106 · Seaborgium (Sg) · Transition Metal -->
+                <div class="element cat-transition" data-z="106" style="grid-row:7;grid-column:6" tabindex="0"
+                    role="button" aria-label="Seaborgium, atomic number 106, Transition Metal">
+                    <span class="n">106</span><span class="s">Sg</span><span class="nm">Seaborgium</span><span
+                        class="m">269</span>
+                </div>
+
+                <!-- 107 · Bohrium (Bh) · Transition Metal -->
+                <div class="element cat-transition" data-z="107" style="grid-row:7;grid-column:7" tabindex="0"
+                    role="button" aria-label="Bohrium, atomic number 107, Transition Metal">
+                    <span class="n">107</span><span class="s">Bh</span><span class="nm">Bohrium</span><span
+                        class="m">270</span>
+                </div>
+
+                <!-- 108 · Hassium (Hs) · Transition Metal -->
+                <div class="element cat-transition" data-z="108" style="grid-row:7;grid-column:8" tabindex="0"
+                    role="button" aria-label="Hassium, atomic number 108, Transition Metal">
+                    <span class="n">108</span><span class="s">Hs</span><span class="nm">Hassium</span><span
+                        class="m">277</span>
+                </div>
+
+                <!-- 109 · Meitnerium (Mt) · Transition Metal -->
+                <div class="element cat-transition" data-z="109" style="grid-row:7;grid-column:9" tabindex="0"
+                    role="button" aria-label="Meitnerium, atomic number 109, Transition Metal">
+                    <span class="n">109</span><span class="s">Mt</span><span class="nm">Meitnerium</span><span
+                        class="m">278</span>
+                </div>
+
+                <!-- 110 · Darmstadtium (Ds) · Transition Metal -->
+                <div class="element cat-transition" data-z="110" style="grid-row:7;grid-column:10" tabindex="0"
+                    role="button" aria-label="Darmstadtium, atomic number 110, Transition Metal">
+                    <span class="n">110</span><span class="s">Ds</span><span class="nm">Darmstadtium</span><span
+                        class="m">281</span>
+                </div>
+
+                <!-- 111 · Roentgenium (Rg) · Transition Metal -->
+                <div class="element cat-transition" data-z="111" style="grid-row:7;grid-column:11" tabindex="0"
+                    role="button" aria-label="Roentgenium, atomic number 111, Transition Metal">
+                    <span class="n">111</span><span class="s">Rg</span><span class="nm">Roentgenium</span><span
+                        class="m">282</span>
+                </div>
+
+                <!-- 112 · Copernicium (Cn) · Transition Metal -->
+                <div class="element cat-transition" data-z="112" style="grid-row:7;grid-column:12" tabindex="0"
+                    role="button" aria-label="Copernicium, atomic number 112, Transition Metal">
+                    <span class="n">112</span><span class="s">Cn</span><span class="nm">Copernicium</span><span
+                        class="m">285</span>
+                </div>
+
+                <!-- 113 · Nihonium (Nh) · Post-transition Metal -->
+                <div class="element cat-post" data-z="113" style="grid-row:7;grid-column:13" tabindex="0" role="button"
+                    aria-label="Nihonium, atomic number 113, Post-transition Metal">
+                    <span class="n">113</span><span class="s">Nh</span><span class="nm">Nihonium</span><span
+                        class="m">286</span>
+                </div>
+
+                <!-- 114 · Flerovium (Fl) · Post-transition Metal -->
+                <div class="element cat-post" data-z="114" style="grid-row:7;grid-column:14" tabindex="0" role="button"
+                    aria-label="Flerovium, atomic number 114, Post-transition Metal">
+                    <span class="n">114</span><span class="s">Fl</span><span class="nm">Flerovium</span><span
+                        class="m">289</span>
+                </div>
+
+                <!-- 115 · Moscovium (Mc) · Post-transition Metal -->
+                <div class="element cat-post" data-z="115" style="grid-row:7;grid-column:15" tabindex="0" role="button"
+                    aria-label="Moscovium, atomic number 115, Post-transition Metal">
+                    <span class="n">115</span><span class="s">Mc</span><span class="nm">Moscovium</span><span
+                        class="m">290</span>
+                </div>
+
+                <!-- 116 · Livermorium (Lv) · Post-transition Metal -->
+                <div class="element cat-post" data-z="116" style="grid-row:7;grid-column:16" tabindex="0" role="button"
+                    aria-label="Livermorium, atomic number 116, Post-transition Metal">
+                    <span class="n">116</span><span class="s">Lv</span><span class="nm">Livermorium</span><span
+                        class="m">293</span>
+                </div>
+
+                <!-- 117 · Tennessine (Ts) · Halogen -->
+                <div class="element cat-halogen" data-z="117" style="grid-row:7;grid-column:17" tabindex="0"
+                    role="button" aria-label="Tennessine, atomic number 117, Halogen">
+                    <span class="n">117</span><span class="s">Ts</span><span class="nm">Tennessine</span><span
+                        class="m">294</span>
+                </div>
+
+                <!-- 118 · Oganesson (Og) · Noble Gas -->
+                <div class="element cat-noble" data-z="118" style="grid-row:7;grid-column:18" tabindex="0" role="button"
+                    aria-label="Oganesson, atomic number 118, Noble Gas">
+                    <span class="n">118</span><span class="s">Og</span><span class="nm">Oganesson</span><span
+                        class="m">294</span>
+                </div>
+
+            </div>
+        </div>
+        <div class="legend" id="legend" aria-label="Element categories"></div>
+    </main>
+
+    <div id="overlay" role="dialog" aria-modal="true" aria-label="Element details"></div>
+
+</body>
+
+</html>
