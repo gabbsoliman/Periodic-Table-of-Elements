@@ -472,6 +472,5 @@ function blockOf(z, row, col) {
   return col >= 13 ? 'p' : 'd';
 }
 
-
 window.PeriodicTableData = Object.freeze({ CATS, ELEMENTS });
 })();
