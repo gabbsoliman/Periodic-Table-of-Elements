@@ -2,7 +2,7 @@
 
 Explore all 118 elements in an interactive web-based Periodic Table. Each element includes a detailed description, discovery information, and a 3D Bohr-style atom model.
 
-![Screenshot of the Periodic Table of Elements](img/sample.png)
+![Screenshot of the Periodic Table of Elements](img/preview_table.png)
 
 ## Features
 
@@ -15,6 +15,8 @@ Explore all 118 elements in an interactive web-based Periodic Table. Each elemen
 - Explore a responsive layout with an animated background.
 
 The atom model is an educational Bohr-style visualization. Its neutron count is approximate, based on the displayed atomic mass.
+
+![Screenshot of the Periodic Table of Elements](img/preview_element.png)
 
 ## Getting started
 
